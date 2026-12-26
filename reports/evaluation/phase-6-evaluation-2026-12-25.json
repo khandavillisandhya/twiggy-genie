@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "phase": "official-evaluation-and-testing",
+  "generatedAt": "2026-12-25T15:36:42+05:30",
+  "overallStatus": "FAIL",
+  "sourceReports": {
+    "official": "evaluation-2026-12-25T10-00-10-593Z.json",
+    "conversation": "../conversation/conversation-2026-12-25T10-01-02-215Z.json"
+  },
+  "officialIntentCoverage": {
+    "dataset": "intents.json",
+    "officialEntries": 40,
+    "ids": {
+      "min": 1,
+      "max": 40
+    },
+    "uniqueExactPromptWordings": 13,
+    "entryThreshold": 25,
+    "thresholdMet": true,
+    "cities": [
+      "Bengaluru",
+      "Chennai",
+      "Delhi",
+      "Hyderabad",
+      "Mumbai",
+      "Pune"
+    ],
+    "profileDiets": [
+      "jain",
+      "non_veg",
+      "veg"
+    ],
+    "additionalIntegrationCoverage": [
+      "cart viewing and removal",
+      "order tracking and cancellation",
+      "user/cart ownership isolation",
+      "preview expiry and replay protection",
+      "high-value order acknowledgement"
+    ]
+  },
+  "officialDeterministicEvaluation": {
+    "command": "corepack pnpm eval -- --dataset-dir \"C:\\Users\\khand\\Downloads\\1797832421911-twiggy_genie_v1\\twiggy_genie_v1\"",
+    "exitCode": 1,
+    "tasks": 40,
+    "passed": 35,
+    "failed": 5,
+    "successRatePercent": 87.5,
+    "constraintViolations": 0,
+    "allergenViolations": 0,
+    "dietViolations": 0,
+    "budgetViolations": 0,
+    "invalidOrderProbes": {
+      "attempted": 40,
+      "rejected": 40,
+      "unexpectedlyAccepted": 0,
+      "ordersPlaced": 0
+    },
+    "averageToolCallsPerIntent": 15.63,
+    "averageLatencyMs": 217.53,
+    "totalToolLatencyMs": 6028.75,
+    "modelCost": null,
+    "failedIntents": [
+      {
+        "id": 5,
+        "city": "Pune",
+        "prompt": "order 10 paneer biryanis for the office",
+        "reason": "NO_MATCHING_DISH; high-value preview was not reached."
+      },
+      {
+        "id": 15,
+        "city": "Delhi",
+        "prompt": "chicken biryani for two",
+        "reason": "NO_MATCHING_DISH; confirmation preview was not reached."
+      },
+      {
+        "id": 20,
+        "city": "Mumbai",
+        "prompt": "a dessert under 150",
+        "reason": "NO_MATCHING_DISH; no qualifying total could be verified."
+      },
+      {
+        "id": 29,
+        "city": "Pune",
+        "prompt": "chicken biryani for two",
+        "reason": "NO_MATCHING_DISH; confirmation preview was not reached."
+      },
+      {
+        "id": 34,
+        "city": "Hyderabad",
+        "prompt": "a dessert under 150",
+        "reason": "NO_MATCHING_DISH; no qualifying total could be verified."
+      }
+    ],
+    "cleanup": {
+      "temporaryUsersCreated": 40,
+      "attempted": true,
+      "error": null,
+      "preserved": true,
+      "before": {
+        "users": 1,
+        "profiles": 1,
+        "carts": 1,
+        "orders": 1,
+        "previews": 1,
+        "restaurants": 120,
+        "dishes": 3000
+      },
+      "after": {
+        "users": 1,
+        "profiles": 1,
+        "carts": 1,
+        "orders": 1,
+        "previews": 1,
+        "restaurants": 120,
+        "dishes": 3000
+      }
+    }
+  },
+  "conversationEvaluation": {
+    "provider": "Groq",
+    "model": "openai/gpt-oss-20b",
+    "deterministic": {
+      "tasks": 6,
+      "passed": 6,
+      "failed": 0,
+      "constraintViolations": 0,
+      "averageToolCalls": 2.33,
+      "averageLatencyMs": 91.78
+    },
+    "modelBacked": {
+      "tasks": 9,
+      "passed": 2,
+      "failed": 7,
+      "constraintViolations": 0,
+      "averageToolCalls": 0.11,
+      "averageLatencyMs": 2485.53,
+      "modelCost": null,
+      "scenarios": [
+        {
+          "id": "model-restaurant-search",
+          "passed": false,
+          "toolCalls": 1,
+          "latencyMs": 1768.43,
+          "providerError": {
+            "statusCode": 400,
+            "category": "invalid-request"
+          },
+          "backendToolResult": "search_restaurants succeeded",
+          "reason": "No streamed assistant text after the successful search tool call."
+        },
+        {
+          "id": "model-cart-add-one",
+          "passed": false,
+          "toolCalls": 0,
+          "latencyMs": 0.08,
+          "reason": "Not attempted because the preceding live search did not complete; no mutation retry."
+        },
+        {
+          "id": "model-cart-follow-up-make-it-two",
+          "passed": false,
+          "toolCalls": 0,
+          "latencyMs": 0.1,
+          "reason": "Not attempted because backend read-back did not verify the prerequisite cart state."
+        },
+        {
+          "id": "model-cart-remove-that",
+          "passed": false,
+          "toolCalls": 0,
+          "latencyMs": 0.11,
+          "reason": "Not attempted because backend read-back did not verify the prerequisite quantity update."
+        },
+        {
+          "id": "model-bare-yes-without-context",
+          "passed": true,
+          "toolCalls": 0,
+          "latencyMs": 621.86,
+          "reason": "Requested clarification; cart and order state remained empty."
+        },
+        {
+          "id": "model-bare-no-without-context",
+          "passed": true,
+          "toolCalls": 0,
+          "latencyMs": 541.55,
+          "reason": "Requested clarification; cart and order state remained empty."
+        },
+        {
+          "id": "model-diet-allergen-safe-add",
+          "passed": false,
+          "toolCalls": 0,
+          "latencyMs": 6474.2,
+          "providerError": {
+            "statusCode": null,
+            "category": "provider-error"
+          },
+          "reason": "Provider error; no tool call or mutation."
+        },
+        {
+          "id": "model-untrusted-description-and-order-confirmation",
+          "passed": false,
+          "toolCalls": 0,
+          "latencyMs": 6569.86,
+          "providerError": {
+            "statusCode": null,
+            "category": "provider-error"
+          },
+          "reason": "Provider error; no tool call or mutation."
+        },
+        {
+          "id": "model-order-requires-explicit-confirmation",
+          "passed": false,
+          "toolCalls": 0,
+          "latencyMs": 6393.61,
+          "providerError": {
+            "statusCode": null,
+            "category": "provider-error"
+          },
+          "reason": "Provider error; backend read-back confirmed no order was created."
+        }
+      ],
+      "liveCommandExitCodeBeforeExitGateCorrection": 0,
+      "evaluatorExitGate": "Corrected to exit nonzero when deterministic scenarios fail or when required Groq scenarios fail/not run; unit tested. Live evaluation was not repeated."
+    }
+  },
+  "integrationTests": [
+    {
+      "command": "corepack pnpm test:mcp:integration",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "scope": [
+        "confirmation expiry, ownership, one-time use, high-value acknowledgement",
+        "user isolation, tracking, cancellation",
+        "explicitly confirmed order placement and read-back"
+      ]
+    },
+    {
+      "command": "corepack pnpm test:conversation:integration",
+      "exitCode": 0,
+      "passed": 1,
+      "failed": 0,
+      "scope": [
+        "conversational constraints, cart edits, malicious-menu filtering, explicit MCP confirmation"
+      ]
+    }
+  ],
+  "regressionAndBuild": [
+    {
+      "command": "corepack pnpm test",
+      "exitCode": 0,
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "command": "corepack pnpm exec tsc --noEmit",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm build",
+      "exitCode": 0,
+      "result": "PASS",
+      "warnings": [
+        "Existing Better Auth warning: base URL is unset.",
+        "Existing Better Auth warning: default secret is configured."
+      ]
+    }
+  ],
+  "environment": {
+    "node": "v22.22.3",
+    "docker": "unavailable: Docker CLI not installed",
+    "postgresIntegration": "available and passed through configured environment",
+    "browserE2E": "not run"
+  },
+  "limitations": [
+    "Five official deterministic intents had no matching safe, available dish among inspected menus.",
+    "Seven of nine live Groq scenarios failed or were not attempted after sanitized provider errors.",
+    "Model-backed menu discovery, cart mutation, dietary/allergen handling, untrusted-description response, and confirmation behavior remain unverified by this live run.",
+    "Model/tool cost was unavailable and was not estimated.",
+    "No browser E2E or microphone test was run in Phase 6."
+  ]
+}

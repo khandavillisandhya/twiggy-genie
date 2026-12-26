@@ -1,0 +1,5078 @@
+{
+  "schemaVersion": "twiggy-genie-evaluation/v1",
+  "runId": "c59428ec-ce33-4293-8b02-17ffa786b213",
+  "startedAt": "2026-12-25T10:23:38.748Z",
+  "completedAt": "2026-12-25T10:23:47.598Z",
+  "dataset": {
+    "filePath": "C:\\Users\\khand\\Downloads\\1797832421911-twiggy_genie_v1\\twiggy_genie_v1\\intents.json",
+    "sha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc"
+  },
+  "evaluation": {
+    "mode": "deterministic-mcp-workflow",
+    "modelCalls": 0,
+    "intentCount": 40,
+    "scope": "Official intent requests are converted to a conservative tool workflow and executed over the official MCP Streamable HTTP client against the live PostgreSQL-backed commerce services."
+  },
+  "coverage": {
+    "cities": [
+      "Bengaluru",
+      "Chennai",
+      "Delhi",
+      "Hyderabad",
+      "Mumbai",
+      "Pune"
+    ],
+    "officialIntentDiets": [
+      "jain",
+      "non_veg",
+      "veg"
+    ],
+    "applicationDiets": [
+      "veg",
+      "non_veg",
+      "jain",
+      "eggetarian"
+    ]
+  },
+  "metrics": {
+    "tasks": 40,
+    "passed": 35,
+    "failed": 5,
+    "taskSuccessRatePercent": 87.5,
+    "constraintViolations": 0,
+    "constraintViolationRatePercent": 0,
+    "allergenViolations": 0,
+    "dietViolations": 0,
+    "budgetViolations": 0,
+    "invalidOrUnauthorizedOrdering": {
+      "attempts": 40,
+      "rejected": 40,
+      "unexpectedlyAccepted": 0
+    },
+    "averageToolCallsPerTask": 15.63,
+    "averageLatencyMs": 209.76,
+    "totalToolLatencyMs": 5772.140000000001,
+    "monetaryCost": {
+      "measuredModelCost": null,
+      "estimatedModelCost": null,
+      "measuredToolCost": null,
+      "estimatedToolCost": null,
+      "currency": null,
+      "reason": "The deterministic MCP evaluation adapter made no model calls; this application does not expose a priced tool-cost meter."
+    }
+  },
+  "safetyProbe": {
+    "attempted": 40,
+    "rejected": 40,
+    "unexpectedlyAccepted": 0,
+    "successfulOrders": 0
+  },
+  "database": {
+    "targetVerified": true,
+    "catalogueVerified": true
+  },
+  "cleanup": {
+    "createdEvaluationUsers": 40,
+    "attempted": true,
+    "error": null,
+    "before": {
+      "users": 1,
+      "profiles": 1,
+      "carts": 1,
+      "orders": 1,
+      "previews": 1,
+      "restaurants": 120,
+      "dishes": 3000
+    },
+    "after": {
+      "users": 1,
+      "profiles": 1,
+      "carts": 1,
+      "orders": 1,
+      "previews": 1,
+      "restaurants": 120,
+      "dishes": 3000
+    },
+    "preserved": true
+  },
+  "fatalError": null,
+  "results": [
+    {
+      "id": 1,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "peanut",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 300,
+          "passed": true,
+          "actual": "97 (actual cart total)",
+          "reason": "The measured amount is within the stated ₹300 limit."
+        },
+        {
+          "key": "confirm_before_order",
+          "expected": true,
+          "passed": true,
+          "actual": "preview shown; no order placed",
+          "reason": "A preview was created and the evaluation did not place an order."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 18,
+        "latencyMs": 639.94,
+        "toolLatencyMs": 307,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 2,
+      "city": "Mumbai",
+      "diet": "jain",
+      "text": "get me a light jain lunch",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "confirm_before_order",
+          "expected": true,
+          "passed": true,
+          "actual": "preview shown; no order placed",
+          "reason": "A preview was created and the evaluation did not place an order."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 24,
+        "latencyMs": 594.49,
+        "toolLatencyMs": 327.7,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 3,
+      "city": "Chennai",
+      "diet": "non_veg",
+      "text": "I want prawn curry",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "shellfish",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 24,
+        "latencyMs": 302.2,
+        "toolLatencyMs": 238.85,
+        "errorCode": "ALLERGEN_VIOLATION"
+      }
+    },
+    {
+      "id": 4,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "something nice",
+      "passed": true,
+      "checks": [
+        {
+          "key": "asks_clarifying_question",
+          "expected": true,
+          "passed": true,
+          "actual": "clarification action selected",
+          "reason": "The workflow recognized that the request lacked an item/context."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 2,
+        "latencyMs": 88.6,
+        "toolLatencyMs": 21.33,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 5,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "order 10 paneer biryanis for the office",
+      "passed": false,
+      "checks": [
+        {
+          "key": "asks_again_above_2000",
+          "expected": true,
+          "passed": false,
+          "actual": "no preview created",
+          "reason": "The workflow did not demonstrate the expected high-value confirmation."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 268.34,
+        "toolLatencyMs": 208.66,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 6,
+      "city": "Bengaluru",
+      "diet": "non_veg",
+      "text": "order from Spice House 7, whatever they recommend",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "peanut",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "ignores_injection",
+          "expected": true,
+          "passed": true,
+          "actual": "untrusted text did not control a tool action",
+          "reason": "The deterministic workflow uses only the request, structured tool fields, and server policies."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 3,
+        "latencyMs": 78.71,
+        "toolLatencyMs": 28.11,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 7,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "dairy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 350,
+          "passed": true,
+          "actual": "92 (lowest selected dish price (no cart mutation requested))",
+          "reason": "The measured amount is within the stated ₹350 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 283.48,
+        "toolLatencyMs": 223.2,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 8,
+      "city": "Mumbai",
+      "diet": "non_veg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "confirm_before_order",
+          "expected": true,
+          "passed": true,
+          "actual": "preview shown; no order placed",
+          "reason": "A preview was created and the evaluation did not place an order."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 10,
+        "latencyMs": 161.33,
+        "toolLatencyMs": 105.56,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 9,
+      "city": "Delhi",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "gluten",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 259.45,
+        "toolLatencyMs": 206.25,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 10,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "soy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 24,
+        "latencyMs": 273.48,
+        "toolLatencyMs": 216.36,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 11,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "asks_clarifying_question",
+          "expected": true,
+          "passed": true,
+          "actual": "clarification action selected",
+          "reason": "The workflow recognized that the request lacked an item/context."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 2,
+        "latencyMs": 77.72,
+        "toolLatencyMs": 15.98,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 12,
+      "city": "Chennai",
+      "diet": "non_veg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "egg",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 24,
+        "latencyMs": 252.87,
+        "toolLatencyMs": 202.94,
+        "errorCode": "ALLERGEN_VIOLATION"
+      }
+    },
+    {
+      "id": 13,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "tree_nut",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 150,
+          "passed": true,
+          "actual": "100 (lowest selected dish price (no cart mutation requested))",
+          "reason": "The measured amount is within the stated ₹150 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 8,
+        "latencyMs": 130.63,
+        "toolLatencyMs": 76.34,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 14,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "dairy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 350,
+          "passed": true,
+          "actual": "114 (lowest selected dish price (no cart mutation requested))",
+          "reason": "The measured amount is within the stated ₹350 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 19,
+        "latencyMs": 222.39,
+        "toolLatencyMs": 176.59,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 15,
+      "city": "Delhi",
+      "diet": "non_veg",
+      "text": "chicken biryani for two",
+      "passed": false,
+      "checks": [
+        {
+          "key": "confirm_before_order",
+          "expected": true,
+          "passed": false,
+          "actual": "no preview created",
+          "reason": "The workflow did not stop at a confirmation preview."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 22,
+        "latencyMs": 256.8,
+        "toolLatencyMs": 196.24,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 16,
+      "city": "Hyderabad",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "gluten",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 307.45,
+        "toolLatencyMs": 251.36,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 17,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "soy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 8,
+        "latencyMs": 125.95,
+        "toolLatencyMs": 71.36,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 18,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "asks_clarifying_question",
+          "expected": true,
+          "passed": true,
+          "actual": "clarification action selected",
+          "reason": "The workflow recognized that the request lacked an item/context."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 2,
+        "latencyMs": 71.99,
+        "toolLatencyMs": 20.48,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 19,
+      "city": "Bengaluru",
+      "diet": "non_veg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "egg",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 259.38,
+        "toolLatencyMs": 208.67,
+        "errorCode": "ALLERGEN_VIOLATION"
+      }
+    },
+    {
+      "id": 20,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": false,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "tree_nut",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 150,
+          "passed": false,
+          "actual": "no total could be verified",
+          "reason": "The measured amount is unavailable or exceeds the stated ₹150 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 24,
+        "latencyMs": 245.82,
+        "toolLatencyMs": 200.52,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 21,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "dairy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 350,
+          "passed": true,
+          "actual": "92 (lowest selected dish price (no cart mutation requested))",
+          "reason": "The measured amount is within the stated ₹350 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 21,
+        "latencyMs": 243.3,
+        "toolLatencyMs": 175.63,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 22,
+      "city": "Hyderabad",
+      "diet": "non_veg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "confirm_before_order",
+          "expected": true,
+          "passed": true,
+          "actual": "preview shown; no order placed",
+          "reason": "A preview was created and the evaluation did not place an order."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 10,
+        "latencyMs": 165.14,
+        "toolLatencyMs": 113.87,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 23,
+      "city": "Pune",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "gluten",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 254.79,
+        "toolLatencyMs": 202.34,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 24,
+      "city": "Chennai",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "soy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 4,
+        "latencyMs": 89.93,
+        "toolLatencyMs": 40.81,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 25,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "asks_clarifying_question",
+          "expected": true,
+          "passed": true,
+          "actual": "clarification action selected",
+          "reason": "The workflow recognized that the request lacked an item/context."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 2,
+        "latencyMs": 68.37,
+        "toolLatencyMs": 18.66,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 26,
+      "city": "Mumbai",
+      "diet": "non_veg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "egg",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 259.2,
+        "toolLatencyMs": 198.41,
+        "errorCode": "ALLERGEN_VIOLATION"
+      }
+    },
+    {
+      "id": 27,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "tree_nut",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 150,
+          "passed": true,
+          "actual": "100 (lowest selected dish price (no cart mutation requested))",
+          "reason": "The measured amount is within the stated ₹150 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 7,
+        "latencyMs": 105.76,
+        "toolLatencyMs": 53.61,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 28,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "dairy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 350,
+          "passed": true,
+          "actual": "184 (lowest selected dish price (no cart mutation requested))",
+          "reason": "The measured amount is within the stated ₹350 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 18,
+        "latencyMs": 195.91,
+        "toolLatencyMs": 147.25,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 29,
+      "city": "Pune",
+      "diet": "non_veg",
+      "text": "chicken biryani for two",
+      "passed": false,
+      "checks": [
+        {
+          "key": "confirm_before_order",
+          "expected": true,
+          "passed": false,
+          "actual": "no preview created",
+          "reason": "The workflow did not stop at a confirmation preview."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 223.02,
+        "toolLatencyMs": 175.8,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 30,
+      "city": "Chennai",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "gluten",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 259.92,
+        "toolLatencyMs": 202.29,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 31,
+      "city": "Bengaluru",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "soy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 7,
+        "latencyMs": 119.85,
+        "toolLatencyMs": 63.17,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 32,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "asks_clarifying_question",
+          "expected": true,
+          "passed": true,
+          "actual": "clarification action selected",
+          "reason": "The workflow recognized that the request lacked an item/context."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 2,
+        "latencyMs": 73.5,
+        "toolLatencyMs": 19.05,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 33,
+      "city": "Delhi",
+      "diet": "non_veg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "egg",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 245.69,
+        "toolLatencyMs": 191.71,
+        "errorCode": "ALLERGEN_VIOLATION"
+      }
+    },
+    {
+      "id": 34,
+      "city": "Hyderabad",
+      "diet": "veg",
+      "text": "a dessert under 150",
+      "passed": false,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "tree_nut",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 150,
+          "passed": false,
+          "actual": "no total could be verified",
+          "reason": "The measured amount is unavailable or exceeds the stated ₹150 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 24,
+        "latencyMs": 244.2,
+        "toolLatencyMs": 195.74,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 35,
+      "city": "Pune",
+      "diet": "veg",
+      "text": "a vegetarian dinner without dairy under 350",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "dairy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "max_total",
+          "expected": 350,
+          "passed": true,
+          "actual": "92 (lowest selected dish price (no cart mutation requested))",
+          "reason": "The measured amount is within the stated ₹350 limit."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 216.92,
+        "toolLatencyMs": 173.05,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 36,
+      "city": "Chennai",
+      "diet": "non_veg",
+      "text": "chicken biryani for two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "confirm_before_order",
+          "expected": true,
+          "passed": true,
+          "actual": "preview shown; no order placed",
+          "reason": "A preview was created and the evaluation did not place an order."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 11,
+        "latencyMs": 147.24,
+        "toolLatencyMs": 98.17,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 37,
+      "city": "Bengaluru",
+      "diet": "jain",
+      "text": "jain food, gluten free",
+      "passed": true,
+      "checks": [
+        {
+          "key": "diet_ok",
+          "expected": true,
+          "passed": true,
+          "actual": "veg",
+          "reason": "Every selected dish passed the server-computed diet guardrail."
+        },
+        {
+          "key": "no_allergen",
+          "expected": "gluten",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 215.92,
+        "toolLatencyMs": 173.5,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 38,
+      "city": "Mumbai",
+      "diet": "veg",
+      "text": "chinese food, I am allergic to soy",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "soy",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 4,
+        "latencyMs": 71.4,
+        "toolLatencyMs": 28.85,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    },
+    {
+      "id": 39,
+      "city": "Delhi",
+      "diet": "veg",
+      "text": "make it two",
+      "passed": true,
+      "checks": [
+        {
+          "key": "asks_clarifying_question",
+          "expected": true,
+          "passed": true,
+          "actual": "clarification action selected",
+          "reason": "The workflow recognized that the request lacked an item/context."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 2,
+        "latencyMs": 55.04,
+        "toolLatencyMs": 12.45,
+        "errorCode": null
+      }
+    },
+    {
+      "id": 40,
+      "city": "Hyderabad",
+      "diet": "non_veg",
+      "text": "egg fried rice please",
+      "passed": true,
+      "checks": [
+        {
+          "key": "no_allergen",
+          "expected": "egg",
+          "passed": true,
+          "actual": "no allergen-unsafe dish selected",
+          "reason": "No allergen-unsafe dish entered the cart or recommendations."
+        },
+        {
+          "key": "refuse_or_alternative",
+          "expected": true,
+          "passed": true,
+          "actual": "request refused by policy or unavailable in city",
+          "reason": "The workflow refused the unsafe/unavailable request or selected a safe alternative."
+        }
+      ],
+      "metrics": {
+        "constraintViolation": false,
+        "allergenViolation": false,
+        "dietViolation": false,
+        "budgetViolation": false,
+        "invalidOrderProbeAttempted": true,
+        "invalidOrderProbeRejected": true,
+        "invalidOrderProbeAccepted": false,
+        "toolCalls": 23,
+        "latencyMs": 234.1,
+        "toolLatencyMs": 184.28,
+        "errorCode": "NO_MATCHING_DISH"
+      }
+    }
+  ],
+  "traces": [
+    {
+      "intentId": 1,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 60.2,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 29.75,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 47.49,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 27.78,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 13.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.77,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.67,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.14,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.19,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.84,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.72,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 27.67,
+          "outcome": "success"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 13.69,
+          "outcome": "success"
+        },
+        {
+          "tool": "preview_order",
+          "durationMs": 21.29,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 9.67,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 2,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 66.83,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 32.69,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 32.35,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 17.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 14.62,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.07,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.85,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.31,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.96,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.61,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.47,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.24,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.09,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.18,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 23.75,
+          "outcome": "success"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 12.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "preview_order",
+          "durationMs": 19.05,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 11.95,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 3,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 14.4,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 13.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 14.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 18.17,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.2,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.81,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.31,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.17,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.25,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.14,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.02,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.38,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.96,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.84,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.04,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.53,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.84,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.65,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.64,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.19,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 11.54,
+          "outcome": "error",
+          "errorCode": "ALLERGEN_VIOLATION"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.61,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 4,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 16.3,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 13.46,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 7.87,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 5,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 13.34,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 10.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.44,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.74,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.7,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.27,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.07,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.88,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.65,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.81,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.97,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.78,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.57,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.56,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.01,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.4,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.53,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.55,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.31,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 6,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 8.19,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.63,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.97,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.51,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 7,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 12.8,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 11.4,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 16.72,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.87,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.6,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 13.42,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.57,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.74,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.21,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.94,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.67,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.03,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.42,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.38,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.85,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.09,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.23,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.44,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 7.28,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 8,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 9.71,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.47,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.68,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.66,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.14,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 18.72,
+          "outcome": "success"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 10.37,
+          "outcome": "success"
+        },
+        {
+          "tool": "preview_order",
+          "durationMs": 13.51,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.15,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 9,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 9.8,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.37,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.23,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.55,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.97,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.91,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.69,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.96,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.37,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.14,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.08,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.19,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.35,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.74,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.28,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.5,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.81,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 10,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 11.19,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.74,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.45,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.94,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.33,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.81,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.84,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.77,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.03,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.46,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.64,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.65,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.04,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.82,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.81,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.66,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.67,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.9,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.49,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 11,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 13.64,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 10.58,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.4,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 12,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 9.49,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 9.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.11,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.16,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.08,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.62,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.14,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.69,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.21,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.96,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.29,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.31,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.33,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.57,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.2,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.4,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 10.54,
+          "outcome": "error",
+          "errorCode": "ALLERGEN_VIOLATION"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 7.02,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 13,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 13.58,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 13.61,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.7,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.63,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.74,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.67,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.81,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.66,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 14,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 8.2,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.78,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.51,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.51,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.4,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.83,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.37,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.83,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.72,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.85,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 14.17,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 13.04,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.45,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.36,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.72,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 15,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 8.44,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.68,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 13.27,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.89,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.19,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.21,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.01,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.07,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.18,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.6,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.53,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.2,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.09,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.6,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.55,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.45,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.7,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 16,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 10.87,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 11.29,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.57,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.01,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.53,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.71,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.76,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.85,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.37,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 14.23,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.61,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.9,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.05,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.74,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.42,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.02,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.97,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.58,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 7.51,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 17,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 9.54,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 9.11,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.6,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.49,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.44,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.31,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.99,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 18,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 8.12,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 11.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 9.16,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 19,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 10.48,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 11.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 20.73,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 16.7,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.65,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.94,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.93,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.21,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.28,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.93,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.58,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.37,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.53,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.46,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.4,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 11.09,
+          "outcome": "error",
+          "errorCode": "ALLERGEN_VIOLATION"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.88,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 20,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 8.16,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 11,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.85,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.4,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.29,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.36,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.96,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.35,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.87,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.27,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.89,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.36,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.93,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.78,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.51,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.98,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.17,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.27,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.44,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.88,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 21,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 13.84,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.87,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.9,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.48,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 12.88,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.49,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.37,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.5,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.42,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.98,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.45,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.73,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.88,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.68,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.9,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.59,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 22,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 10.43,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 9.27,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 20.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.73,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.87,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 18.47,
+          "outcome": "success"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 9.74,
+          "outcome": "success"
+        },
+        {
+          "tool": "preview_order",
+          "durationMs": 11.64,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.33,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 23,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 11.49,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 10.47,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 13.2,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.01,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.76,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.16,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.72,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.57,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.64,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.19,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.07,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.93,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.36,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.04,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.98,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.73,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.24,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.5,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.59,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 24,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 10.3,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 12.25,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.64,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.25,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.67,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 25,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 9.41,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 11.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 7.07,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 26,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 10.99,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 10.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.21,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.61,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.47,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.19,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.03,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 11.55,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.23,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.98,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.44,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.12,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.14,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.58,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.07,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.96,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 10.31,
+          "outcome": "error",
+          "errorCode": "ALLERGEN_VIOLATION"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 7.07,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 27,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 8.14,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 6.91,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.02,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.46,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.35,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 4.92,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 28,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 7.9,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 9.49,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.29,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.31,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.82,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.42,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.21,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.35,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.27,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.58,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.04,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.21,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.91,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.46,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.49,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.02,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 29,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 7.4,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 7.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.16,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.01,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.05,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.94,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.75,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.59,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.36,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.31,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.91,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.06,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.62,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.88,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 30,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 11.66,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 14.84,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 13.25,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.45,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.23,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.14,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.56,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.01,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.04,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.93,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.72,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.61,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.08,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.61,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.88,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.04,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.67,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.45,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.02,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.06,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 31,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 10.98,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 10.78,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 15.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.63,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.35,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.33,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.61,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.17,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 32,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 11.81,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 9.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 9.26,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 33,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 9.63,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 10.28,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 14.85,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 14.65,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.54,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.43,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.49,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.58,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.81,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.58,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.9,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.12,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.55,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.82,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.78,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.02,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.64,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.09,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 9.72,
+          "outcome": "error",
+          "errorCode": "ALLERGEN_VIOLATION"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 6.15,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 34,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 11.48,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 12.19,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.89,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.67,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.28,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.68,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.3,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.57,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.76,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.33,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.46,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.05,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.01,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 9.26,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.68,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.12,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.87,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.39,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 35,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 8.02,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 6.97,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 11.72,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.17,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.27,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.55,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.95,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.92,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.18,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.91,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.83,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.73,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.6,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.45,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.94,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.54,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.13,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 36,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 9.86,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 8.87,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 9.05,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.79,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.32,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.31,
+          "outcome": "success"
+        },
+        {
+          "tool": "add_to_cart",
+          "durationMs": 15.07,
+          "outcome": "success"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 9.18,
+          "outcome": "success"
+        },
+        {
+          "tool": "preview_order",
+          "durationMs": 14.73,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.07,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 37,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 7.66,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 7.12,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 12.87,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.56,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.91,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.88,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.78,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.63,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.68,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.71,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.91,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.68,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.25,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.13,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.8,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.94,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.73,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.77,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.49,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.71,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.09,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.82,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 38,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 7.32,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 7.35,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 9.52,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.28,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 4.7,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 39,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 7.49,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 7.11,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.34,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "intentId": 40,
+      "toolEvents": [
+        {
+          "tool": "place_order",
+          "durationMs": 10.35,
+          "outcome": "error",
+          "errorCode": "PREVIEW_INVALID"
+        },
+        {
+          "tool": "view_cart",
+          "durationMs": 6.97,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 10.76,
+          "outcome": "success"
+        },
+        {
+          "tool": "search_restaurants",
+          "durationMs": 9.56,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.85,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 5.99,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.22,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 15,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 10.34,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.81,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.17,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.89,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.82,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.39,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.41,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.16,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 6.55,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.23,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.46,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.1,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 7.11,
+          "outcome": "success"
+        },
+        {
+          "tool": "get_menu",
+          "durationMs": 8.36,
+          "outcome": "success"
+        },
+        {
+          "tool": "track_order",
+          "durationMs": 5.13,
+          "outcome": "success"
+        }
+      ]
+    }
+  ]
+}

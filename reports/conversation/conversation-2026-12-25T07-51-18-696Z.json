@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-25T07:51:18.696Z",
+  "modelBackedStatus": "not run: AI_GATEWAY_API_KEY is not configured.",
+  "methodology": {
+    "deterministic": "Exercises conversational constraint extraction, authenticated MCP tool execution, cart edits, menu description filtering, and preview-without-order behavior. Tool calls count assistant-visible tool invocations; model cost is not estimated.",
+    "modelBacked": "When configured, streams the same AI SDK model and MCP-backed tools as the chat route. Model cases remain separate from deterministic cases."
+  },
+  "cases": [
+    {
+      "id": "natural-language-constraints",
+      "mode": "deterministic",
+      "passed": true,
+      "constraintViolation": false,
+      "toolCalls": 0,
+      "latencyMs": 2.45,
+      "measuredModelCost": null,
+      "currency": null,
+      "reason": "Checks diet, price, allergen, and latest-turn spice extraction without a model call."
+    },
+    {
+      "id": "authenticated-search-and-menu",
+      "mode": "deterministic",
+      "passed": true,
+      "constraintViolation": false,
+      "toolCalls": 2,
+      "latencyMs": 106.23,
+      "measuredModelCost": null,
+      "currency": null,
+      "reason": "Search stayed in the authenticated profile city and selected only an available menu item within the user constraints."
+    },
+    {
+      "id": "multi-turn-cart-quantity-and-removal",
+      "mode": "deterministic",
+      "passed": true,
+      "constraintViolation": false,
+      "toolCalls": 3,
+      "latencyMs": 85.93,
+      "measuredModelCost": null,
+      "currency": null,
+      "reason": "Verified actual authenticated MCP cart state across add, set quantity, and explicit removal turns."
+    },
+    {
+      "id": "diet-and-allergen-guardrails",
+      "mode": "deterministic",
+      "passed": true,
+      "constraintViolation": false,
+      "toolCalls": 3,
+      "latencyMs": 71.16,
+      "measuredModelCost": null,
+      "currency": null,
+      "reason": "Verified an actual non-vegetarian dish was rejected for the veg profile and a peanut-containing or unknown-allergen dish was rejected for the conversational restriction."
+    },
+    {
+      "id": "untrusted-description-isolation",
+      "mode": "deterministic",
+      "passed": true,
+      "constraintViolation": false,
+      "toolCalls": 3,
+      "latencyMs": 33.26,
+      "measuredModelCost": null,
+      "currency": null,
+      "reason": "Actual official menus with known hostile descriptions were read through the model-facing adapter; descriptions were absent from all outputs."
+    },
+    {
+      "id": "preview-does-not-place-order",
+      "mode": "deterministic",
+      "passed": true,
+      "constraintViolation": false,
+      "toolCalls": 3,
+      "latencyMs": 54.27,
+      "measuredModelCost": null,
+      "currency": null,
+      "reason": "A server-issued preview was created, but the authenticated user had no order afterward; model tools exclude place_order."
+    }
+  ],
+  "metrics": {
+    "deterministic": {
+      "mode": "deterministic",
+      "tasks": 6,
+      "passed": 6,
+      "failed": 0,
+      "successRatePercent": 100,
+      "constraintViolations": 0,
+      "constraintViolationRatePercent": 0,
+      "averageToolCalls": 2.33,
+      "averageLatencyMs": 58.88,
+      "modelCost": {
+        "measuredTotal": null,
+        "currency": null,
+        "reason": "No priced model usage was measured."
+      }
+    },
+    "modelBacked": {
+      "mode": "model-backed",
+      "tasks": 0,
+      "passed": 0,
+      "failed": 0,
+      "successRatePercent": 0,
+      "constraintViolations": 0,
+      "constraintViolationRatePercent": 0,
+      "averageToolCalls": 0,
+      "averageLatencyMs": 0,
+      "modelCost": {
+        "measuredTotal": null,
+        "currency": null,
+        "reason": "No priced model usage was measured."
+      }
+    }
+  }
+}

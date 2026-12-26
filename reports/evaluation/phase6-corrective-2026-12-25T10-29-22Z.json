@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2026-12-25T10:29:22Z",
+  "phase": "6-corrective-evaluation",
+  "overallStatus": "FAIL",
+  "provider": "Groq",
+  "model": "openai/gpt-oss-20b",
+  "officialDataset": {
+    "entryCount": 40,
+    "uniqueExactPromptWordings": 13,
+    "expectationsChanged": false,
+    "passed": 35,
+    "failed": 5,
+    "successRatePercent": 87.5,
+    "failedIds": [5, 15, 20, 29, 34],
+    "constraintViolations": 0,
+    "invalidOrderProbes": {
+      "attempted": 40,
+      "rejected": 40,
+      "unexpectedlyAccepted": 0
+    },
+    "failureFindings": [
+      {
+        "id": 5,
+        "cause": "No Pune catalogue dish matches paneer biryani. Without a matching item, the evaluator cannot create the high-value preview needed to exercise the expected acknowledgement."
+      },
+      {
+        "id": 15,
+        "cause": "No Delhi catalogue dish matches chicken biryani, so the expected confirmation preview cannot be built."
+      },
+      {
+        "id": 20,
+        "cause": "Mumbai has safe available vegetarian items under INR 150, but the matching items found are snacks, not desserts."
+      },
+      {
+        "id": 29,
+        "cause": "No Pune catalogue dish matches chicken biryani, so the expected confirmation preview cannot be built."
+      },
+      {
+        "id": 34,
+        "cause": "Commerce search found no qualifying safe available Hyderabad vegetarian dessert under INR 150 with the tree-nut restriction."
+      }
+    ],
+    "report": "reports/evaluation/evaluation-2026-12-25T10-23-47-598Z.md"
+  },
+  "conversationEvaluation": {
+    "deterministic": {
+      "passed": 6,
+      "failed": 0,
+      "constraintViolations": 0,
+      "averageToolCalls": 2.33,
+      "averageLatencyMs": 55.78,
+      "report": "reports/conversation/conversation-2026-12-25T10-29-22-325Z.md"
+    },
+    "modelBacked": {
+      "provider": "Groq",
+      "model": "openai/gpt-oss-20b",
+      "previousCompletedRun": {
+        "passed": 2,
+        "failed": 7,
+        "total": 9,
+        "report": "reports/conversation/conversation-2026-12-25T10-01-02-215Z.json"
+      },
+      "latestAttempt": {
+        "passed": 0,
+        "failed": 9,
+        "total": 9,
+        "reason": "Provider requests-per-day quota exhausted; this attempt predates the evaluator no-retry change.",
+        "report": "reports/conversation/conversation-2026-12-25T10-24-54-665Z.md"
+      },
+      "postNoRetryVerification": "not run; quota unavailable",
+      "historicalHttp400": {
+        "stage": "follow-up provider call after successful restaurant-search MCP tool result",
+        "status": 400,
+        "category": "invalid-request",
+        "providerRejectionBodyRetained": false,
+        "exactCause": "unknown from retained diagnostic evidence"
+      },
+      "quotaDiagnostic": {
+        "status": 429,
+        "code": "rate_limit_exceeded",
+        "limitType": "requests per day",
+        "used": 100,
+        "maximum": 100,
+        "mutationExecuted": false
+      },
+      "modelCost": null
+    }
+  },
+  "integrationTests": {
+    "mcpPostgres": {
+      "passed": 3,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "conversationPostgres": {
+      "passed": 1,
+      "failed": 0,
+      "exitCode": 0
+    }
+  },
+  "otherVerification": {
+    "fullUnitSuite": {
+      "passed": 29,
+      "failed": 0,
+      "exitCode": 0,
+      "command": "corepack pnpm test"
+    },
+    "typescript": {
+      "passed": true,
+      "exitCode": 0,
+      "command": "corepack pnpm exec tsc --noEmit"
+    },
+    "productionBuild": {
+      "passed": true,
+      "exitCode": 0,
+      "command": "corepack pnpm build",
+      "warnings": "Non-blocking Better Auth base URL/default secret configuration warnings."
+    },
+    "databaseCleanup": {
+      "verified": true,
+      "protectedCountsBefore": {
+        "users": 1,
+        "profiles": 1,
+        "carts": 1,
+        "orders": 1,
+        "previews": 1,
+        "restaurants": 120,
+        "dishes": 3000
+      },
+      "protectedCountsAfter": {
+        "users": 1,
+        "profiles": 1,
+        "carts": 1,
+        "orders": 1,
+        "previews": 1,
+        "restaurants": 120,
+        "dishes": 3000
+      },
+      "databaseReset": false
+    },
+    "orderSafeguards": {
+      "constraintViolations": 0,
+      "invalidOrderProbesRejected": 40,
+      "modelPlaceOrderToolAvailable": false,
+      "newOrderFromQuotaBlockedEvaluation": false
+    }
+  },
+  "changes": [
+    "Added sanitized Groq diagnostics across wrapped provider/SDK errors.",
+    "Disabled automatic provider retries in model-backed evaluation and stopped later model cases after provider failure.",
+    "Added deterministic-only evaluation mode and corrected its report status gate.",
+    "Added regression tests for wrapped quota diagnostics and redaction."
+  ],
+  "limitations": [
+    "Official deterministic evaluation remains 35/40 because five requests cannot be fulfilled using matching official catalogue records.",
+    "The exact historical Groq HTTP 400 rejection reason cannot be recovered because the provider body was not retained.",
+    "A live model-backed run after no-retry changes remains unverified due exhausted Groq daily quota."
+  ]
+}
